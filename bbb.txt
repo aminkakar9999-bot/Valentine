@@ -1,0 +1,172 @@
+Here’s a **single, polished HTML file** you can copy → save as `valentine.html` → send.
+Just change the **name** and (optionally) the message at the top.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>My Valentine's Day Surprise</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Arial', sans-serif;
+        color: #fff;
+        text-align: center;
+        background: url('https://thumbs.dreamstime.com/b/happy-valentine-s-day-banner-website-romantic-background-heart-shaped-design-elements-353284430.jpg') no-repeat center center fixed;
+        background-size: cover;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+    }
+
+    .container {
+        background: rgba(0, 0, 0, 0.55);
+        padding: 40px;
+        border-radius: 15px;
+        max-width: 600px;
+        position: relative;
+        z-index: 2;
+        backdrop-filter: blur(6px);
+    }
+
+    h1 {
+        font-size: 3em;
+        margin-bottom: 20px;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.6);
+    }
+
+    p {
+        font-size: 1.5em;
+        margin-bottom: 30px;
+    }
+
+    button {
+        background: #ff69b4;
+        border: none;
+        padding: 15px 30px;
+        font-size: 1.2em;
+        color: white;
+        border-radius: 30px;
+        cursor: pointer;
+        transition: transform 0.2s, background 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        background: #ff1493;
+    }
+
+    .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: #ff69b4;
+        transform: rotate(-45deg);
+        animation: float linear forwards;
+        opacity: 0.9;
+    }
+
+    .heart:before,
+    .heart:after {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: #ff69b4;
+        border-radius: 50%;
+    }
+
+    .heart:before {
+        top: -10px;
+        left: 0;
+    }
+
+    .heart:after {
+        top: 0;
+        left: 10px;
+    }
+
+    @keyframes float {
+        from {
+            transform: translateY(100vh) rotate(-45deg);
+            opacity: 1;
+        }
+        to {
+            transform: translateY(-10vh) rotate(-45deg);
+            opacity: 0;
+        }
+    }
+
+    .surprise {
+        margin-top: 20px;
+        font-size: 2em;
+        animation: fadeIn 2s ease-in-out forwards;
+        opacity: 0;
+    }
+
+    @keyframes fadeIn {
+        to { opacity: 1; }
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Happy Valentine's Day!</h1>
+    <p id="message"></p>
+    <button onclick="startLove()">Send Hearts</button>
+</div>
+
+<audio id="bg-music" loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mp3">
+</audio>
+
+<script>
+    // ✏️ CHANGE THIS NAME
+    const name = "Emma";
+
+    document.getElementById("message").innerText =
+        `To my special someone, ${name}: You make my heart flutter every day. ❤️`;
+
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+
+    function addHearts() {
+        for (let i = 0; i < 10; i++) {
+            createHeart();
+        }
+    }
+
+    function startLove() {
+        document.getElementById("bg-music").play();
+        addHearts();
+    }
+
+    // Hearts keep floating
+    setInterval(createHeart, 800);
+
+    // Surprise message after 6 seconds
+    setTimeout(() => {
+        const surprise = document.createElement('div');
+        surprise.className = 'surprise';
+        surprise.innerText = "Will you be my Valentine? 💖";
+        document.querySelector('.container').appendChild(surprise);
+    }, 6000);
+</script>
+
+</body>
+</html>
+```
